@@ -154,6 +154,39 @@ const CONFIG = {
 
     cards: [
       {
+        type: "Computer Vision · Challenge 4",
+        title: "Mining Machine States from PTZ CCTV",
+        description:
+          "Turns pan-tilt-zoom mining CCTV into per-second machine states (loading, queue, dumping, digging, idle) " +
+          "and loading-cycle metrics, for an industry partner. A tracker that compensates for camera moves took ID " +
+          "accuracy from 0.62 to 0.80 IDF1, and the state rules reach 0.866 macro F1 against hand-reviewed video.",
+        icon: "⛏️",
+        image: "mining-card.jpg",
+        demoVideo: "",
+        tags: ["Object Tracking","ByteTrack","Optical Flow","Homography","Pose Estimation","YOLO"],
+        links: [],
+        detail: {
+          overview: [
+            "Mining supervisors want cycle numbers per truck and excavator: how long loading took, how long trucks queued, how many scoops each truck got. " +
+            "The site cameras pan and zoom several times a minute, which breaks standard trackers. This project turns that video into states and cycles a dashboard can use.",
+          ],
+          highlights: [
+            { label: "Tracking IDF1, PTZ video", value: "0.62→0.80" },
+            { label: "State macro F1 (target 0.85)", value: "0.866" },
+            { label: "Loadings with scoop count ±1", value: "20/22" },
+          ],
+          sections: [
+            { title: "Pipeline", text: "A detector finds excavators and dump trucks. The tracker is ByteTrack plus camera-motion compensation (Lucas-Kanade optical flow + RANSAC), re-linking after big pans and zooms (SIFT homography + Hungarian matching), track linking and gap filling. Rule-based states are assigned every second from box motion, distance to the nearest excavator, dump-body height and arm movement, then smoothed into loading cycles. An excavator pose model times each scoop." },
+            { title: "Benchmark", text: "Tracking: a 14.4-minute PTZ recording with 39 machines whose IDs were reviewed by hand (39,573 boxes). States: four test videos (about 50 minutes, 90,153 reviewed boxes) scored second by second. Scoops: 22 truck loadings with 54 annotated scoops." },
+            { title: "What it found", text: "Camera-motion compensation was the biggest win: machines keeping their ID through a big camera move went from 16 to 61 of 115, and ID switches fell from 83 to 34. BoT-SORT's appearance re-ID lost both trucks in a crossing clip, so ByteTrack stayed. Thirteen versions of the state rules took macro F1 from 0.779 to 0.866 (accuracy 0.905). The pose model raised scoop-timing recall from 0.54 to 0.72." },
+            { title: "Honest limits", text: "Excavator digging is the weakest state (F1 0.64), partly because reviewers labeled the gap between two trucks as loading. Bulldozers were dropped: the detector learned about six specific bulldozers and recognized 0 of 12 new ones. Accuracy falls on a medium-distance dump-area camera (macro F1 0.755)." },
+            { title: "Team & credit", text: "A team project with an industry partner, using public and team-labeled footage. I worked on the PTZ tracking, the state rules and their evaluation, alongside detector and pose experiments; labeling and the deployed detector were shared team work." },
+          ],
+          images: ["mining-benchmark.jpg"],
+          video: "",
+        },
+      },
+      {
         type: "macOS Tool · Open Source",
         title: "Claude Ping: Never Miss a Finished Answer",
         description:
