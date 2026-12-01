@@ -220,13 +220,13 @@ const CONFIG = {
         type: "NLP · Challenge 1",
         title: "LearnToRecall: Chat With Your Textbook",
         description:
-          "Upload a school textbook and ask questions. Answers cite the page, and any page can become flashcards. " +
-          "Hybrid RAG (BM25 + multilingual embeddings, RRF) with Gemma 3 4B runs offline on a Mac. " +
+          "A macOS app: open a school textbook, turn any pages into flashcards, and chat with the whole book with page citations. " +
+          "Hybrid RAG (BM25 + multilingual embeddings, RRF) with Gemma 3 4B runs fully offline on the Mac. " +
           "Benchmarks drove the design: 100% page retrieval and 15/15 off-topic questions refused.",
         icon: "🧠",
         image: "ltr-card.jpg",
         demoVideo: "learntorecall-demo.mp4",
-        tags: ["RAG","Hybrid Search","Gemma 3 · MLX","Evaluation","FastAPI"],
+        tags: ["RAG","Hybrid Search","Gemma 3 · MLX","Evaluation","SwiftUI"],
         links: [{ label: "GitHub →", url: "https://github.com/Fitrim1411/learn-to-recall" }],
         // ↓ Isi ini = muncul di popup detail. Dikosongkan = nggak tampil.
         detail: {
@@ -241,11 +241,11 @@ const CONFIG = {
           ],
           video: "learntorecall-demo.mp4#t=0.1",
           sections: [
-            { title: "Pipeline", text: "PyMuPDF text, then 3-sentence sliding windows per page. BM25 and multilingual MiniLM embeddings are fused with Reciprocal Rank Fusion, and Gemma 3 4B (MLX, 8-bit) answers from the top 4 chunks with (Halaman X) citations. Flashcards come from the same model, about 7 s per page." },
+            { title: "Pipeline", text: "A SwiftUI macOS app talks to a local FastAPI backend. PyMuPDF text, then 3-sentence sliding windows per page. BM25 and multilingual MiniLM embeddings are fused with Reciprocal Rank Fusion, and Gemma 3 4B (MLX, 8-bit) answers from the top 4 chunks with (Halaman X) citations. Flashcards come from the same model, about 7 s per page." },
             { title: "Benchmark", text: "70 hand-checked questions over a 280-page Indonesian social-studies textbook (1,496 chunks), plus 15 off-topic questions. It measures retrieval (Hit@4, MRR) and grounding (does the answer cite the source page, does it refuse what the book doesn't cover)." },
             { title: "What it found", text: "The v1 hybrid search did worse than keywords alone (81% vs 96%) because its embedder was English-only. A multilingual model of the same size brought it to 100%. The 4B model never answered off-topic questions from memory, at the cost of refusing 10% of answerable ones." },
             { title: "Honest limits", text: "The questions were LLM-written from book passages and hand-filtered, so they share wording with the text. Real student phrasing will be harder than this set." },
-            { title: "Team & credit", text: "v1 (poster below) was a team project: the ingestion engine, hybrid store, grounded prompt and VLM flashcards. v2 is my compact rewrite and benchmark." },
+            { title: "Team & credit", text: "v1 (poster below) was a team project. The macOS app was built by my teammate Khresna Sariyanto. v2 is my rewrite of the backend and the benchmark, plus fixes so the app runs on it: whole-book chat, a back button, and a fix for an MLX GPU crash on background jobs." },
           ],
           images: ["ltr-benchmark.jpg", "ltr-poster.jpg"],
         },
