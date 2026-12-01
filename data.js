@@ -199,21 +199,34 @@ const CONFIG = {
         type: "Audio · Challenge 1",
         title: "Pezen: The AI Waiter That Actually Listens",
         description:
-          "An iPad app that replaces human waiters with voice AI. Customers " +
-          "speak their orders naturally, and the system detects when they stop talking, " +
-          "transcribes their speech, repairs disfluencies, extracts intent, " +
-          "validates against the menu, and responds aloud. All in real time.",
+          "An iPad table app where diners order by talking. My part is the voice pipeline: Whisper and Llama 3.2 3B on Apple Silicon turn " +
+          "\"es teh dua, ayam goreng satu jangan pedas\" into exact cart actions and a spoken reply. " +
+          "A 32-case benchmark (12 held out) took the same model from 34% to 63% correct orders.",
         icon: "🎙️",
         image: "pezen-card.jpg",
-        demoVideo: "",   // ← nanti: "pezen-demo.mp4" atau link YouTube
-        tags: ["SwiftUI","SileroVAD","Speech-to-Text","Intent Extraction","Text-to-Speech","Python"],
-        links: [],
+        demoVideo: "",   // ← nanti: rekaman iPad Simulator
+        tags: ["Whisper · MLX","Llama 3.2","Speech-to-Text","Evaluation","FastAPI","SwiftUI"],
+        links: [{ label: "GitHub →", url: "https://github.com/Fitrim1411/pezen-ai-waiter" }],
         // ↓ Isi ini = muncul di popup detail. Dikosongkan = nggak tampil.
         detail: {
-          overview: [],    // ["Paragraf satu.", "Paragraf dua."]
-          highlights: [ { label: "Platform", value: "iPadOS" }, { label: "Voice Activity", value: "SileroVAD" }, { label: "Respons", value: "Real-time" } ],
-          images: ["pezen-poster.jpg", "pezen-how.jpg"],
-          video: "",       // link YouTube atau file .mp4
+          overview: [
+            "Diners order by talking to an iPad on the table. The app records until they stop talking and sends the audio to the pipeline. " +
+            "The pipeline turns it into cart actions (add, remove, change quantity, notes like \"jangan pedas\", checkout) and a short reply the iPad reads aloud.",
+          ],
+          highlights: [
+            { label: "Correct orders, same 3B model", value: "34→63%" },
+            { label: "Median reply on a Mac", value: "4.7 s" },
+            { label: "Whisper WER, formal speech", value: "0.03" },
+          ],
+          video: "",       // ← nanti: "pezen-demo.mp4#t=0.1"
+          sections: [
+            { title: "Pipeline", text: "FastAPI server on Apple Silicon. Audio checks (length, loudness, clipping), then Whisper large-v3-turbo (MLX), then Llama 3.2 3B (MLX, 4-bit) writes JSON with dish names. The server matches names to menu ids, keeps notes, and drops anything not on the menu or sold out. It follows the team's app contract, so the iPad uses it by setting its AI Waiter URL." },
+            { title: "Benchmark", text: "A case passes only if the exact cart actions come back. 20 test cases cover orders, multi-item, notes, quantity changes, removals, clear, checkout, questions, ambiguity, and self-repair. 12 more were written before tuning and never used to tune. Speech is checked separately with WER on formal and slang Indonesian." },
+            { title: "What it found", text: "The old server.py was secretly starting a different file. Small LLMs can't copy 24-character MongoDB ids, so they wrote \"A\" or \"C\" and every action was thrown away. Letting the model write the dish name took Llama 3.2 3B from 34% to 63%. Qwen2.5 7B reaches 72% but takes 10.5 s per reply, too slow for a conversation, so the 3B model stays the default." },
+            { title: "Honest limits", text: "Self-repair inside one sentence (\"dua eh tiga\") still often keeps both. Ambiguous items (\"mau mie satu\") get guessed instead of asked. Slang speech has 0.21 WER, and the speech check uses 10 synthetic voices, not real diners." },
+            { title: "Team & credit", text: "Pezen was a team project. The iPad app, on-device MLX pipeline, and Rust backend were built by Kemal Dwi Heldy Muhammad and the team. I built the server-side voice pipeline and its benchmark (v2 shown here)." },
+          ],
+          images: ["pezen-benchmark.jpg", "pezen-poster.jpg", "pezen-how.jpg"],
         },
       },
       {
