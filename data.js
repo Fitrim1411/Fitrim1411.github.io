@@ -277,23 +277,35 @@ const CONFIG = {
       },
       {
         type: "Computer Vision · Challenge 1",
-        title: "Receipt Scanner: Restore, Read, Record",
+        title: "Receipt Scanner: Measured, Not Guessed",
         description:
-          "Snap a damaged Indonesian receipt and the app reconstructs it " +
-          "using NAFNet (23.8M params, trained on 4,445 image pairs), " +
-          "then reads it with PaddleOCR via FastAPI, and parses totals " +
-          "with layered regex. All deployed on-device via ONNX.",
+          "Snap an Indonesian receipt and the app reads the store, items and total on device with Apple Vision. " +
+          "I benchmarked every pipeline change on hand-labeled receipts. Total accuracy on held-out receipts went " +
+          "from 29% to 65%, and the image-restoration model was removed because the data showed it hurt.",
         icon: "📸",
         image: "receipt-card.jpg",
-        demoVideo: "",
-        tags: ["NAFNet","PaddleOCR","ONNX","FastAPI","PyTorch","SwiftUI"],
+        demoVideo: "receipt-demo.mp4",
+        tags: ["Apple Vision","OCR","Benchmarking","SwiftUI","NAFNet"],
         links: [{ label: "GitHub →", url: "https://github.com/Fitrim1411/StrukScan" }],
         // ↓ Isi ini = muncul di popup detail. Dikosongkan = nggak tampil.
         detail: {
-          overview: [],    // ["Paragraf satu.", "Paragraf dua."]
-          highlights: [ { label: "Parameter Model", value: "23,8 juta" }, { label: "Data Latih", value: "4.445 pasang" }, { label: "Inference", value: "On-device (ONNX)" } ],
-          images: ["receipt-poster.jpg", "receipt-how.jpg", "receipt-paddleocr.jpg"],
+          overview: [
+            "A team project at the Apple Developer Institute. The v1 app sent photos to a server that later went offline, so it could no longer read receipts. " +
+            "I rebuilt the reading pipeline to run fully on device and measured each choice instead of assuming it helped.",
+          ],
+          highlights: [
+            { label: "Totals right on unseen receipts", value: "65%" },
+            { label: "v1 parser, same photos", value: "29%" },
+            { label: "Model weight removed from the app", value: "−109 MB" },
+          ],
           video: "receipt-demo.mp4",
+          sections: [
+            { title: "Benchmark", text: "Hand-labeled totals for 60 real receipt photos from a public dataset: 43 for development and 17 held out. The dataset photographs the same receipt several times, so 7 duplicates of dev receipts were removed from the test set to keep it leak-free." },
+            { title: "Parser", text: "OCR boxes are de-skewed with the median text slope and grouped into printed rows. The total is read from the right \"total\" row, tolerating OCR slips like \"lotal\", and the app retries other rotations for sideways photos. It is about 150 lines of Swift and the same file runs in the benchmark." },
+            { title: "What the data said", text: "Dev accuracy was 84% but held-out was 65%, which is the honest overfitting gap. The 96 MB NAFNet restoration step lowered held-out accuracy to 53% and cost about 1 s per scan, so it was taken out of the app." },
+            { title: "Team & credit", text: "The v1 app, the NAFNet model and the PaddleOCR experiments were team work (poster below). The v2 on-device pipeline and the benchmark are mine." },
+          ],
+          images: ["receipt-benchmark.jpg", "receipt-poster.jpg"],
         },
       },
     ],
