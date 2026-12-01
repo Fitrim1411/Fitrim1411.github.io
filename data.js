@@ -225,7 +225,7 @@ const CONFIG = {
         image: "littlebrain-card.jpg?v=2",
         demoVideo: "",
         tags: ["Foundation Models","Translation","SwiftData","App Intents","WidgetKit","SwiftUI"],
-        links: [],
+        links: [{ label: "GitHub →", url: "https://github.com/Fitrim1411/littlebrain" }],
         // ↓ Isi ini = muncul di popup detail. Dikosongkan = nggak tampil.
         detail: {
           overview: [
