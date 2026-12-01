@@ -226,6 +226,10 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 .mhl div{flex:1;min-width:140px;padding:14px 16px;border-radius:20px;background:var(--c);box-shadow:var(--clay-sm)}
 .mhv{font-size:1.3rem;font-weight:800}
 .mhk{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.7}
+.ms{display:grid;grid-template-columns:150px 1fr;gap:14px 20px;margin:26px 0;padding-top:22px;border-top:1px solid var(--line)}
+.ms h4{margin:0;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--grape);padding-top:.25em}
+.ms p{margin:0;color:var(--ink2)}
+@media(max-width:560px){.ms{grid-template-columns:1fr;gap:4px}.ms p{margin-bottom:12px}}
 .mg{display:grid;gap:12px;margin:22px 0}
 .mg img{width:100%;border-radius:18px}
 .mv{position:relative;padding-bottom:56.25%;margin:22px 0;border-radius:18px;overflow:hidden;background:#000}
@@ -383,7 +387,7 @@ $('toolkitC').innerHTML = '<div class="wrap"><p class="eyebrow">Toolkit · ' + C
 
 // PROJECTS
 const ALLP = [C.projects.featured, ...C.projects.cards];
-const hasDetail = p => { const d = p.detail; return !!(d && ((d.overview || []).length || (d.highlights || []).length || (d.images || []).length || d.video)); };
+const hasDetail = p => { const d = p.detail; return !!(d && ((d.overview || []).length || (d.highlights || []).length || (d.images || []).length || (d.sections || []).length || d.video)); };
 const tagsH = p => '<div class="chips sm">' + p.tags.map(t => chip(t)).join('') + '</div>';
 const linksH = p => p.links.map(l => btn(l.url, l.label, 'var(--paper)', true)).join('');
 function body(p) {
@@ -410,9 +414,10 @@ function openP(i) {
   let x = '<p class="eyebrow">' + p.type + '</p><h3>' + p.title + '</h3>' + tagsH(p);
   x += (ov.length ? ov : [p.description]).map(t => '<p class="mp">' + t + '</p>').join('');
   if ((d.highlights || []).length) x += '<div class="mhl">' + d.highlights.map((v, j) => '<div style="--c:' + PC[j % 5] + '"><div class="mhv">' + v.value + '</div><div class="mhk">' + v.label + '</div></div>').join('') + '</div>';
+  if (p.links.length) x += '<div class="links">' + linksH(p) + '</div>';
   if (d.video) { const y = ytEmbed(d.video); x += '<div class="mv">' + (y ? '<iframe src="' + y + '" allowfullscreen loading="lazy"></iframe>' : '<video src="' + d.video + '" controls playsinline></video>') + '</div>'; }
+  if ((d.sections || []).length) x += '<div class="ms">' + d.sections.map(s => '<h4>' + s.title + '</h4><p>' + s.text + '</p>').join('') + '</div>';
   if ((d.images || []).length) x += '<div class="mg">' + d.images.map(im => '<img src="' + im + '" alt="' + p.title + '" loading="lazy">').join('') + '</div>';
-  x += '<div class="links">' + linksH(p) + '</div>';
   mc.innerHTML = x;
   mo.classList.add('open'); document.body.style.overflow = 'hidden';
   requestAnimationFrame(() => mo.classList.add('show'));
