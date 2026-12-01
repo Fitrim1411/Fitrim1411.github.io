@@ -218,23 +218,36 @@ const CONFIG = {
       },
       {
         type: "NLP · Challenge 1",
-        title: "LearnToRecall: Your Textbook, But Smarter",
+        title: "LearnToRecall: Chat With Your Textbook",
         description:
-          "Upload any textbook, get AI-generated flashcards and a RAG-powered " +
-          "chatbot that answers questions grounded in your material. Uses hybrid " +
-          "retrieval with ChromaDB + BM25, Reciprocal Rank Fusion, and Gemma 3 4B " +
-          "running locally via MLX.",
+          "Upload a school textbook and ask questions. Answers cite the page, and any page can become flashcards. " +
+          "Hybrid RAG (BM25 + multilingual embeddings, RRF) with Gemma 3 4B runs offline on a Mac. " +
+          "Benchmarks drove the design: 100% page retrieval and 15/15 off-topic questions refused.",
         icon: "🧠",
         image: "ltr-card.jpg",
-        demoVideo: "",   // ← nanti: link demo
-        tags: ["RAG","ChromaDB","Gemma 3","Qwen2.5-VL","MLX","SwiftUI"],
-        links: [],
+        demoVideo: "learntorecall-demo.mp4",
+        tags: ["RAG","Hybrid Search","Gemma 3 · MLX","Evaluation","FastAPI"],
+        links: [{ label: "GitHub →", url: "https://github.com/Fitrim1411/learn-to-recall" }],
         // ↓ Isi ini = muncul di popup detail. Dikosongkan = nggak tampil.
         detail: {
-          overview: [],    // ["Paragraf satu.", "Paragraf dua."]
-          highlights: [ { label: "LLM", value: "Gemma 3 4B" }, { label: "Retrieval", value: "Hybrid + RRF" }, { label: "Runtime", value: "MLX on-device" } ],
-          images: ["ltr-poster.jpg", "ltr-flashcard.jpg", "ltr-rag.jpg"],
-          video: "",       // link YouTube atau file .mp4
+          overview: [
+            "Students review from their own textbooks, but most AI tools answer from general knowledge and can make things up. " +
+            "LearnToRecall only answers from the uploaded book, cites the page, and says so when the book doesn't cover a question.",
+          ],
+          highlights: [
+            { label: "Right page in the top 4", value: "100%" },
+            { label: "Answers citing the right page", value: "93%" },
+            { label: "Off-topic questions refused", value: "15/15" },
+          ],
+          video: "learntorecall-demo.mp4#t=0.1",
+          sections: [
+            { title: "Pipeline", text: "PyMuPDF text, then 3-sentence sliding windows per page. BM25 and multilingual MiniLM embeddings are fused with Reciprocal Rank Fusion, and Gemma 3 4B (MLX, 8-bit) answers from the top 4 chunks with (Halaman X) citations. Flashcards come from the same model, about 7 s per page." },
+            { title: "Benchmark", text: "70 hand-checked questions over a 280-page Indonesian social-studies textbook (1,496 chunks), plus 15 off-topic questions. It measures retrieval (Hit@4, MRR) and grounding (does the answer cite the source page, does it refuse what the book doesn't cover)." },
+            { title: "What it found", text: "The v1 hybrid search did worse than keywords alone (81% vs 96%) because its embedder was English-only. A multilingual model of the same size brought it to 100%. The 4B model never answered off-topic questions from memory, at the cost of refusing 10% of answerable ones." },
+            { title: "Honest limits", text: "The questions were LLM-written from book passages and hand-filtered, so they share wording with the text. Real student phrasing will be harder than this set." },
+            { title: "Team & credit", text: "v1 (poster below) was a team project: the ingestion engine, hybrid store, grounded prompt and VLM flashcards. v2 is my compact rewrite and benchmark." },
+          ],
+          images: ["ltr-benchmark.jpg", "ltr-poster.jpg"],
         },
       },
       {
