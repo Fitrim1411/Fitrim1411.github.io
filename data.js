@@ -120,10 +120,10 @@ const CONFIG = {
       title: "U See: How People Move Through a Space",
       description:
         "A macOS app that turns ordinary multi-camera CCTV footage into movement " +
-        "patterns on a floor plan. Detects people with YOLO11s, tracks them with " +
-        "BoT-SORT, links identities across cameras with OSNet re-ID, then maps " +
-        "their paths, heatmaps, and zones. People are pixelated in every output video, " +
-        "and a local Qwen3-8B chatbot answers questions about the results.",
+        "patterns on a floor plan: YOLO11s detection, BoT-SORT tracking, OSNet re-ID, " +
+        "then paths, heatmaps, and zones. Every choice was measured on Wildtrack and a " +
+        "hand-labeled office pantry; one tracker setting added 10 IDF1 points, more than any model swap. " +
+        "People are pixelated in every output, and a local Qwen3-8B chatbot answers questions.",
       icon: "📹",
       image: "usee-featured.jpg",
       demoVideo: "",   // ← nanti: link demo
@@ -136,9 +136,19 @@ const CONFIG = {
           "U See takes footage from several existing CCTV cameras, detects and tracks every visitor, fuses the same person across cameras, and projects everyone onto the floor plan. The results become three views: object detection, movement patterns, and crowd analytics (foot traffic and time spent).",
           "Built with Shafa Tiara and Daffa Ashdaqfillah. I worked on the ML pipeline (detection, tracking, and cross-camera re-ID) and the on-device chatbot that answers questions about each analysis.",
         ],
-        highlights: [ { label: "Detection + Tracking", value: "YOLO11s" }, { label: "Cross-camera", value: "Re-ID" }, { label: "On-device Chatbot", value: "Qwen3-8B" } ],
-        images: ["usee-detection.jpg", "usee-paths.jpg", "usee-heatmap.jpg"],
-        video: "",       // link YouTube atau file .mp4
+        highlights: [
+          { label: "Tracking IDF1, one setting", value: "40→50" },
+          { label: "ID switches", value: "−29%" },
+          { label: "Detector recall, real pantry", value: "0.82" },
+        ],
+        sections: [
+          { title: "Pipeline", text: "YOLO detects people in each camera, BoT-SORT keeps their IDs over time with OSNet appearance features, and a homography projects each person's feet onto the floor plan. Paths, heatmaps, zone counts and time spent come from those floor-plan tracks. A local Qwen3-8B answers questions about each analysis." },
+          { title: "Benchmark", text: "Four notebooks, each starting from the last one's finding. Detectors and trackers were scored on Wildtrack (7 calibrated cameras, human ground truth) with precision/recall, IDF1, HOTA and ID switches. Six Re-ID models were scored with mAP, two of them trained on Kaggle. Then the system moved to a real office pantry, where 106 people were labeled by hand." },
+          { title: "What it found", text: "About 1 in 4 people stays hidden behind others, and no detector setting fixed it (recall 0.774), so the tracker has to remember them. Opening BoT-SORT's Re-ID gates took IDF1 from 40.1 to 49.8 and cut ID switches 29%; swapping the Re-ID model from worst to best added about 1 point. The CLIP-ReID I trained had the best mAP (49.0) but the worst IDF1 (41.9): a component metric didn't predict the system. In the pantry, the tracker's default threshold silently dropped 40% of detections, mostly seated people." },
+          { title: "Honest limits", text: "Cross-camera matching in the pantry was right only 14–20% of the time, so same-person links across those cameras can't be trusted yet. Counts and heatmaps don't depend on identity, so they hold up. Identity metrics come from Wildtrack only; the pantry has labels for detection, not identity. The app ships the smaller yolo11s and OSNet x0.25 for speed, not the best research picks." },
+        ],
+        images: ["usee-benchmark.jpg", "usee-detection.jpg", "usee-paths.jpg", "usee-heatmap.jpg"],
+        video: "",       // ← nanti: rekaman aplikasi
       },
     },
 
