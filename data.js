@@ -239,23 +239,40 @@ const CONFIG = {
       },
       {
         type: "Tabular ML · Challenge 1",
-        title: "House Price Predictor: 14 Cities, One Tap",
+        title: "House Price Predictor: A Price Range You Can Trust",
         description:
-          "An iOS app that predicts house prices across Central Java. " +
-          "Web-scraped 12K+ listings, cleaned to 4,206 records, trained " +
-          "XGBoost with manual hyperparameter tuning, then converted to " +
-          "Core ML for on-device inference. R² = 0.66 with just 5 features.",
+          "Predicts house prices across 15 Central Java cities from 12K scraped listings. " +
+          "A leak-free XGBoost pipeline gives a price plus an 80% range calibrated with " +
+          "conformal prediction. It runs on device in Core ML, and you can try it in the browser.",
         icon: "🏠",
         image: "house-card.jpg",
-        demoVideo: "",
-        tags: ["XGBoost","Core ML","SwiftUI","Python","Web Scraping"],
-        links: [],
+        demoVideo: "house-price-demo.mp4",
+        tags: ["XGBoost","Conformal Prediction","SHAP","Core ML","SwiftUI","Web Scraping"],
+        links: [
+          { label: "Try it live →", url: "https://fitrim1411.github.io/house-price-jateng/" },
+          { label: "GitHub →", url: "https://github.com/Fitrim1411/house-price-jateng" },
+        ],
         // ↓ Isi ini = muncul di popup detail. Dikosongkan = nggak tampil.
         detail: {
-          overview: [],    // ["Paragraf satu.", "Paragraf dua."]
-          highlights: [ { label: "Akurasi", value: "R2 0.66" }, { label: "Data Bersih", value: "4.206 listing" }, { label: "Fitur", value: "5" } ],
-          images: ["house-poster.jpg", "house-eval.jpg"],
-          video: "",       // link YouTube atau file .mp4
+          overview: [
+            "Listing prices in Central Java vary widely, so it is hard to tell whether a price is fair for the size and city. " +
+            "This project goes from scraped listings to a model in your pocket, and it reports a range alongside the price.",
+          ],
+          highlights: [
+            { label: "Median error on unseen homes", value: "22.8%" },
+            { label: "Real prices inside the 80% range", value: "81%" },
+            { label: "Clean listings · 15 cities", value: "4,472" },
+          ],
+          video: "house-price-demo.mp4#t=0.1",
+          sections: [
+            { title: "Data", text: "Scraped 12,404 rumah123 listings, then cleaned them to 4,472 typical homes. Invalid rows were removed, IQR set the model scope, and only cities with at least 50 listings were kept." },
+            { title: "Modeling", text: "The data is split 80/20 by city before anything else. City is target-encoded on the train split only, and the model predicts log price. Ridge, Random Forest and XGBoost were compared with 5-fold CV, and XGBoost was tuned with a 60-trial random search." },
+            { title: "Uncertainty", text: "P10 and P90 quantile models are calibrated with conformalized quantile regression. Coverage on the held-out test set rose from 71% to 81%, against an 80% target." },
+            { title: "Explainability", text: "SHAP shows that building area (40%), land area (25%) and city (22%) drive the price. Bedrooms and bathrooms add little once size is known." },
+            { title: "Shipping", text: "The same trees ship twice: as 3 Core ML models in a SwiftUI app, and as JSON for an in-browser demo. Both are checked against Python. The Core ML converter drops XGBoost's base score, so it is written into the model spec by hand." },
+            { title: "What changed from v1", text: "The first version (poster below) reported R² 0.66, but the city encoding and the tuning both used test data. After rebuilding without that leakage, R² is 0.58 and the price range is new. The lower number is the one that holds up on unseen homes." },
+          ],
+          images: ["house-pipeline.jpg", "house-poster.jpg"],
         },
       },
       {
